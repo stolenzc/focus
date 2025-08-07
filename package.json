@@ -1,0 +1,45 @@
+{
+  "name": "focus-markdown-editor",
+  "version": "1.0.0",
+  "description": "A minimalist markdown editor with always-on-top functionality",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --debug",
+    "build": "electron-builder",
+    "build-mac": "electron-builder --mac",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "electron",
+    "markdown",
+    "editor",
+    "macos"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "marked": "^9.0.0"
+  },
+  "build": {
+    "appId": "com.yourcompany.focus-markdown-editor",
+    "productName": "Focus Markdown Editor",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "target": "dmg"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ]
+  }
+}

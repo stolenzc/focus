@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Markdown Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 工具栏 -->
+        <div id="toolbar">
+            <div class="toolbar-section">
+                <span class="app-title">Focus Markdown Editor</span>
+            </div>
+            <div class="toolbar-section">
+                <button id="edit-btn" title="编辑模式">✏️</button>
+                <button id="toggle-top-btn" title="切换置顶 (Cmd+T)">📌</button>
+                <button id="settings-btn" title="设置 (Cmd+,)">⚙️</button>
+            </div>
+        </div>
+
+        <!-- 主编辑区域 -->
+        <div id="main-container">
+            <!-- 编辑器 -->
+            <div id="editor-container" class="editor-panel">
+                <textarea id="editor" placeholder="在这里输入 Markdown 内容..."></textarea>
+            </div>
+
+            <!-- 预览面板 -->
+            <div id="preview-container" class="preview-panel">
+                <div id="preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置面板 -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>偏好设置</h2>
+                <button id="close-settings" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label for="bg-color">背景颜色:</label>
+                    <input type="color" id="bg-color" />
+                    <input type="text" id="bg-color-text" placeholder="#ffffff" />
+                </div>
+                
+                <div class="setting-group">
+                    <label for="opacity">透明度:</label>
+                    <input type="range" id="opacity" min="0.3" max="1" step="0.05" />
+                    <span id="opacity-value">95%</span>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="font-size">字体大小:</label>
+                    <input type="range" id="font-size" min="10" max="24" step="1" />
+                    <span id="font-size-value">14px</span>
+                </div>
+                
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="always-on-top" />
+                        始终置顶
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="reset-settings">重置</button>
+                <button id="apply-settings">应用</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
